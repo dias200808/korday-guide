@@ -60,7 +60,7 @@ window.CONTENT = {
         kind: "Маршрут басы",
         status: "open",
         desc: "Қырғызстаннан келетін саяхатшылар осы жерде шекарадан өтеді. Қырғыз жағындағы пункт — «Ақ-Жол».",
-        mapUrl: "https://www.google.com/maps/search/?api=1&query=%D0%9A%D0%9F%D0%9F+%D0%9A%D0%BE%D1%80%D0%B4%D0%B0%D0%B9",
+        mapUrl: "https://www.google.com/maps/place/%D2%9A%D0%90%D0%97%D0%90%D2%9A%D0%A1%D0%A2%D0%90%D0%9D-%D2%9A%D1%8B%D1%80%D2%93%D1%8B%D0%B7%D1%81%D1%82%D0%B0%D0%BD+%22%D2%9A%D0%BE%D1%80%D0%B4%D0%B0%D0%B9%22+%D0%BA%D0%B5%D0%B4%D0%B5%D0%BD%D1%96/@43.0258348,74.7066177,17z/data=!3m1!4b1!4m6!3m5!1s0x389ebc34b859da69:0x3844f8651bb22627!8m2!3d43.0258348!4d74.7066177!16s%2Fg%2F1hm2pgqz5",
         gisUrl: "",
       },
       {
@@ -146,7 +146,7 @@ window.CONTENT = {
         kind: "Начало маршрута",
         status: "open",
         desc: "Здесь путешественники из Кыргызстана пересекают границу. Пункт на кыргызской стороне — «Ак-Жол».",
-        mapUrl: "https://www.google.com/maps/search/?api=1&query=%D0%9A%D0%9F%D0%9F+%D0%9A%D0%BE%D1%80%D0%B4%D0%B0%D0%B9",
+        mapUrl: "https://www.google.com/maps/place/%D2%9A%D0%90%D0%97%D0%90%D2%9A%D0%A1%D0%A2%D0%90%D0%9D-%D2%9A%D1%8B%D1%80%D2%93%D1%8B%D0%B7%D1%81%D1%82%D0%B0%D0%BD+%22%D2%9A%D0%BE%D1%80%D0%B4%D0%B0%D0%B9%22+%D0%BA%D0%B5%D0%B4%D0%B5%D0%BD%D1%96/@43.0258348,74.7066177,17z/data=!3m1!4b1!4m6!3m5!1s0x389ebc34b859da69:0x3844f8651bb22627!8m2!3d43.0258348!4d74.7066177!16s%2Fg%2F1hm2pgqz5",
         gisUrl: "",
       },
       {
@@ -233,7 +233,7 @@ window.CONTENT = {
         kind: "Start of the route",
         status: "open",
         desc: "Travellers from Kyrgyzstan cross the border here. On the Kyrgyz side the crossing is called Ak-Zhol.",
-        mapUrl: "https://www.google.com/maps/search/?api=1&query=%D0%9A%D0%9F%D0%9F+%D0%9A%D0%BE%D1%80%D0%B4%D0%B0%D0%B9",
+        mapUrl: "https://www.google.com/maps/place/%D2%9A%D0%90%D0%97%D0%90%D2%9A%D0%A1%D0%A2%D0%90%D0%9D-%D2%9A%D1%8B%D1%80%D2%93%D1%8B%D0%B7%D1%81%D1%82%D0%B0%D0%BD+%22%D2%9A%D0%BE%D1%80%D0%B4%D0%B0%D0%B9%22+%D0%BA%D0%B5%D0%B4%D0%B5%D0%BD%D1%96/@43.0258348,74.7066177,17z/data=!3m1!4b1!4m6!3m5!1s0x389ebc34b859da69:0x3844f8651bb22627!8m2!3d43.0258348!4d74.7066177!16s%2Fg%2F1hm2pgqz5",
         gisUrl: "",
       },
       {
