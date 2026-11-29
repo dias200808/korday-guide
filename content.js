@@ -16,7 +16,7 @@
   Пустая строка "" — кнопка не показывается.
 */
 
-window.FEEDBACK_URL = ""; // ← сюда вставить ссылку на Google Форму с анкетой отзыва
+window.FEEDBACK_URL = "https://docs.google.com/forms/d/e/1FAIpQLScGCAdTg66tMuurHLqV93V5vP8QFFwWWQh5lMhBCOz2117RAQ/viewform"; // ← сюда вставить ссылку на Google Форму с анкетой отзыва
 
 window.CONTENT = {
   kk: {
