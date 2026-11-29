@@ -135,6 +135,7 @@
   .stop h3 { margin: 0; font-size: var(--t-m); font-weight: 700; line-height: 1.35; }
   .stop .meta { margin: 4px 0 0; display: flex; flex-wrap: wrap; align-items: center; gap: 8px; font-size: var(--t-s); color: var(--ink-2); }
   .stop p { margin: 8px 0 12px; }
+  .stop p.addr { margin: 6px 0 0; font-weight: 600; }
 
   .btns { display: flex; flex-wrap: wrap; gap: 8px; }
   .btn {
@@ -193,7 +194,7 @@
 <div id="app"></div>
 <noscript><div class="wrap"><p>Қордайға қош келдіңіз! Добро пожаловать в Кордай! Welcome to Korday!</p></div></noscript>
 
-<script src="content.js?v=3"></script>
+<script src="content.js?v=4"></script>
 <script>
 (function () {
   var C = window.CONTENT;
@@ -285,13 +286,14 @@
       return '<li class="' + cls.join(" ") + '"><div class="rail"><span class="node"></span></div><div class="stop-body">' +
         "<h3>" + esc(s.name) + "</h3>" +
         '<div class="meta"><span>' + esc(s.kind) + "</span>" + pill(s.status, L) + "</div>" +
+        (s.address ? '<p class="addr">' + esc(s.address) + "</p>" : "") +
         "<p>" + esc(s.desc) + "</p>" + buttons(s, L) + "</div></li>";
     }).join("");
 
     var eat = T.stops.filter(function (s) { return s.eat; }).map(function (s) {
       return '<article class="place"><div class="place-head"><h3>' + esc(s.name) + "</h3>" + pill(s.status, L) + "</div>" +
         "<p>" + esc(s.desc) + "</p>" +
-        '<dl class="facts"><dt>' + esc(L.hours) + "</dt><dd>" + esc(s.hours || T.tbc) + "</dd>" +
+        '<dl class="facts">' + (s.address ? "<dt>" + esc(L.address) + "</dt><dd>" + esc(s.address) + "</dd>" : "") + '<dt>' + esc(L.hours) + "</dt><dd>" + esc(s.hours || T.tbc) + "</dd>" +
         "<dt>" + esc(L.menu) + "</dt><dd>" + esc(s.menu || T.tbc) + "</dd></dl>" +
         buttons(s, L) + "</article>";
     }).join("");
