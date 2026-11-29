@@ -107,7 +107,7 @@
   .clock dl { margin: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
   .clock dt { font-size: var(--t-xs); color: oklch(0.82 0.02 235); }
   .clock dd { margin: 2px 0 0; font-size: var(--t-xl); font-weight: 700; font-variant-numeric: tabular-nums; letter-spacing: 0.01em; }
-  .clock dd small { font-size: var(--t-xs); font-weight: 500; color: oklch(0.82 0.02 235); margin-left: 4px; }
+  .clock dd small { display: block; font-size: var(--t-xs); font-weight: 500; color: oklch(0.82 0.02 235); letter-spacing: 0; }
   .clock .here dd { color: var(--gold); }
 
   .status-note { margin: 14px 0 0; font-size: var(--t-s); color: var(--ink-2); }
@@ -194,7 +194,7 @@
 <div id="app"></div>
 <noscript><div class="wrap"><p>Қордайға қош келдіңіз! Добро пожаловать в Кордай! Welcome to Korday!</p></div></noscript>
 
-<script src="content.js?v=5"></script>
+<script src="content.js?v=6"></script>
 <script>
 (function () {
   var C = window.CONTENT;
