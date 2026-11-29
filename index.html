@@ -1,0 +1,318 @@
+<!doctype html>
+<html lang="kk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Қордай · Кордай · Korday — гид</title>
+<meta name="description" content="Үш тілдегі туристік гид · Трёхъязычный туристический гид · Trilingual travel guide: Korday, Kazakhstan">
+<meta name="theme-color" content="#0A5F78">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600&family=Unbounded:wght@500;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --paper: #F4F7F8;
+    --card: #FFFFFF;
+    --ink: #0E2A3B;
+    --muted: #4D6473;
+    --steppe: #0A5F78;      /* кнопки, ссылки */
+    --sky: #D8EEF4;         /* мягкий фон */
+    --gold: #E2A400;        /* орнамент */
+    --line: #C9D7DE;
+    --ok: #1C7A4C;  --ok-bg: #E2F3EA;
+    --tbc: #7A5200; --tbc-bg: #FFF1CC;
+    --bld: #4B5A9B; --bld-bg: #E8EAF7;
+    --radius-l: 18px;
+    --radius-s: 10px;
+    --display: "Unbounded", "Golos Text", system-ui, sans-serif;
+    --body: "Golos Text", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+  body {
+    margin: 0;
+    background: var(--paper);
+    color: var(--ink);
+    font: 400 17px/1.55 var(--body);
+  }
+  a { color: var(--steppe); }
+  :focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; border-radius: 6px; }
+  .wrap { max-width: 640px; margin: 0 auto; padding: 0 20px; }
+
+  /* Орнамент — мотив «қошқар мүйіз» (бараний рог) */
+  .ornament {
+    height: 26px;
+    background-color: var(--steppe);
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='52' height='26' viewBox='0 0 52 26'%3E%3Cg fill='none' stroke='%23E2A400' stroke-width='2.4' stroke-linecap='round'%3E%3Cpath d='M26 24 V14 C26 6 18 3 13 6 C9 8.5 10 14 14 14 C17 14 17.5 10.5 15.5 9.5'/%3E%3Cpath d='M26 14 C26 6 34 3 39 6 C43 8.5 42 14 38 14 C35 14 34.5 10.5 36.5 9.5'/%3E%3Cpath d='M0 24 H52'/%3E%3C/g%3E%3C/svg%3E");
+    background-repeat: repeat-x;
+    background-position: center bottom;
+  }
+
+  /* ---------- Выбор языка ---------- */
+  .landing { min-height: 100svh; display: flex; flex-direction: column; }
+  .landing main { flex: 1; display: flex; flex-direction: column; justify-content: center; padding: 40px 0 32px; }
+  .greet { margin: 0 0 28px; }
+  .greet p {
+    margin: 0;
+    font: 700 clamp(26px, 7.4vw, 40px)/1.15 var(--display);
+    letter-spacing: -0.01em;
+  }
+  .greet p + p { margin-top: 6px; }
+  .greet p:nth-child(2) { color: var(--steppe); }
+  .greet p:nth-child(3) { color: var(--muted); }
+  .choose-hint { margin: 0 0 18px; color: var(--muted); font-size: 16px; }
+  .langs { display: grid; gap: 12px; }
+  .lang-btn {
+    display: flex; align-items: baseline; justify-content: space-between; gap: 12px;
+    padding: 20px 22px;
+    background: var(--card);
+    border: 2px solid var(--ink);
+    border-radius: var(--radius-l);
+    color: var(--ink); text-decoration: none;
+    font: 600 22px/1.2 var(--display);
+  }
+  .lang-btn small { font: 400 15px/1.3 var(--body); color: var(--muted); text-align: right; }
+  .lang-btn:active { background: var(--sky); }
+  @media (hover: hover) { .lang-btn:hover { background: var(--sky); } }
+  .landing footer { padding: 20px 0 28px; color: var(--muted); font-size: 14px; }
+
+  /* ---------- Страница языка ---------- */
+  .topbar {
+    position: sticky; top: 0; z-index: 5;
+    background: rgba(244, 247, 248, .94);
+    backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--line);
+  }
+  .topbar .wrap { display: flex; align-items: center; justify-content: space-between; gap: 10px; height: 54px; }
+  .brand { font: 700 17px/1 var(--display); color: var(--ink); text-decoration: none; }
+  .switch { display: flex; gap: 4px; }
+  .switch a {
+    padding: 7px 10px; border-radius: 999px;
+    font: 500 14px/1 var(--body); text-decoration: none; color: var(--ink);
+  }
+  .switch a[aria-current="true"] { background: var(--ink); color: #fff; }
+
+  .hero { padding: 30px 0 8px; }
+  .hero h1 { margin: 0 0 12px; font: 700 clamp(28px, 8vw, 40px)/1.12 var(--display); letter-spacing: -0.01em; }
+  .hero .lead { margin: 0 0 14px; font-size: 18px; }
+  .note {
+    margin: 0; padding: 12px 14px;
+    background: var(--sky); border-radius: var(--radius-s);
+    font-size: 15px; color: var(--ink);
+  }
+
+  .chips {
+    display: flex; gap: 8px; overflow-x: auto; padding: 18px 0 6px;
+    scrollbar-width: none;
+  }
+  .chips::-webkit-scrollbar { display: none; }
+  .chips a {
+    flex: none; padding: 9px 14px; border: 1.5px solid var(--line); border-radius: 999px;
+    background: var(--card); text-decoration: none; color: var(--ink); font-size: 15px; font-weight: 500;
+  }
+
+  section { padding: 30px 0 6px; scroll-margin-top: 64px; }
+  h2 { margin: 0 0 12px; font: 700 23px/1.2 var(--display); }
+  .sub { margin: -4px 0 16px; color: var(--muted); font-size: 15px; }
+
+  /* Маршрут: линия с остановками */
+  .route { list-style: none; margin: 0; padding: 0; }
+  .route li { position: relative; padding: 0 0 22px 34px; }
+  .route li::before { /* линия к следующей точке */
+    content: ""; position: absolute; left: 9px; top: 20px; bottom: -2px;
+    border-left: 3px solid var(--steppe);
+  }
+  .route li:last-child::before { display: none; }
+  .route li.next-planned::before { border-left-style: dashed; border-left-color: var(--bld); }
+  .route .dot {
+    position: absolute; left: 0; top: 3px; width: 21px; height: 21px; border-radius: 50%;
+    background: var(--steppe); border: 4px solid var(--paper); box-shadow: 0 0 0 2px var(--steppe);
+  }
+  .route li.planned .dot { background: var(--paper); box-shadow: 0 0 0 2px var(--bld); border-style: dashed; }
+  .route li.tbc .dot { background: var(--gold); box-shadow: 0 0 0 2px var(--gold); }
+  .route h3 { margin: 0 0 4px; font: 600 18px/1.3 var(--body); }
+  .route .kind { color: var(--muted); font-size: 14px; }
+  .route p { margin: 6px 0 10px; }
+
+  .pill {
+    display: inline-block; padding: 3px 10px; border-radius: 999px;
+    font-size: 13px; font-weight: 600; vertical-align: 2px; margin-left: 4px;
+  }
+  .pill.open { color: var(--ok); background: var(--ok-bg); }
+  .pill.check { color: var(--tbc); background: var(--tbc-bg); }
+  .pill.building { color: var(--bld); background: var(--bld-bg); }
+
+  .btns { display: flex; flex-wrap: wrap; gap: 8px; }
+  .btn {
+    display: inline-flex; align-items: center; min-height: 44px; padding: 10px 16px;
+    border-radius: var(--radius-s); background: var(--steppe); color: #fff;
+    font-weight: 600; font-size: 15px; text-decoration: none;
+  }
+  .btn.ghost { background: transparent; color: var(--steppe); border: 2px solid var(--steppe); }
+
+  /* Где поесть */
+  .place {
+    background: var(--card); border: 1px solid var(--line); border-radius: var(--radius-l);
+    padding: 18px;
+  }
+  .place h3 { margin: 0 0 8px; font: 600 19px/1.3 var(--body); }
+  .facts { margin: 12px 0 14px; display: grid; grid-template-columns: auto 1fr; gap: 6px 14px; font-size: 15px; }
+  .facts dt { color: var(--muted); }
+  .facts dd { margin: 0; font-weight: 500; }
+  .more { margin: 12px 0 0; color: var(--muted); font-size: 15px; }
+
+  /* Блюда */
+  .dishes { margin: 0; padding: 0; list-style: none; border-top: 1px solid var(--line); }
+  .dishes li { padding: 14px 0; border-bottom: 1px solid var(--line); }
+  .dishes b { display: block; font: 600 18px/1.3 var(--display); margin-bottom: 3px; }
+  .dishes span { color: var(--ink); }
+  .aside { margin: 16px 0 0; padding-left: 14px; border-left: 4px solid var(--gold); }
+
+  /* Полезное */
+  .info { display: grid; gap: 10px; }
+  .info div { background: var(--card); border-radius: var(--radius-s); padding: 12px 14px; border: 1px solid var(--line); }
+  .info b { display: block; font-size: 15px; color: var(--muted); font-weight: 500; margin-bottom: 2px; }
+
+  .page-foot { margin-top: 36px; padding: 22px 0 36px; color: var(--muted); font-size: 14px; border-top: 1px solid var(--line); }
+  .page-foot a { color: var(--muted); }
+
+  @media (min-width: 560px) {
+    .info { grid-template-columns: 1fr 1fr; }
+  }
+</style>
+</head>
+<body>
+<div id="app"></div>
+<noscript>
+  <div class="wrap"><p>Қордайға қош келдіңіз! · Добро пожаловать в Кордай! · Welcome to Korday!</p></div>
+</noscript>
+
+<script src="content.js"></script>
+<script>
+(function () {
+  var C = window.CONTENT;
+  var app = document.getElementById("app");
+  var ORDER = ["kk", "ru", "en"];
+  var SHORT = { kk: "Қаз", ru: "Рус", en: "Eng" };
+  var HINT = { kk: "Қазақ тілі", ru: "Русский язык", en: "English" };
+
+  function esc(s) {
+    return String(s == null ? "" : s).replace(/[&<>"]/g, function (c) {
+      return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c];
+    });
+  }
+
+  function landing() {
+    document.documentElement.lang = "kk";
+    document.title = "Қордай · Кордай · Korday — гид";
+    app.innerHTML =
+      '<div class="landing">' +
+        '<div class="ornament" aria-hidden="true"></div>' +
+        '<main class="wrap">' +
+          '<div class="greet">' +
+            '<p lang="kk">Қордайға қош келдіңіз!</p>' +
+            '<p lang="ru">Добро пожаловать в Кордай!</p>' +
+            '<p lang="en">Welcome to Korday!</p>' +
+          "</div>" +
+          '<p class="choose-hint">Тілді таңдаңыз · Выберите язык · Choose your language</p>' +
+          '<nav class="langs" aria-label="Language">' +
+            ORDER.map(function (k) {
+              return '<a class="lang-btn" lang="' + k + '" href="#' + k + '">' + esc(C[k].langName) +
+                     "<small>" + esc(C[k].place) + "</small></a>";
+            }).join("") +
+          "</nav>" +
+        "</main>" +
+        '<footer class="wrap">' + esc(C.kk.footer) + "</footer>" +
+      "</div>";
+    window.scrollTo(0, 0);
+  }
+
+  function stopButtons(s, L) {
+    var b = "";
+    if (s.mapUrl) b += '<a class="btn" href="' + esc(s.mapUrl) + '" target="_blank" rel="noopener">' + esc(L.openMap) + "</a>";
+    if (s.gisUrl) b += '<a class="btn ghost" href="' + esc(s.gisUrl) + '" target="_blank" rel="noopener">' + esc(L.open2gis) + "</a>";
+    return b ? '<div class="btns">' + b + "</div>" : "";
+  }
+
+  function page(k) {
+    var T = C[k], L = T.labels;
+    document.documentElement.lang = k;
+    document.title = T.place + " — " + T.welcomeTitle;
+
+    var sw = ORDER.map(function (x) {
+      return '<a href="#' + x + '" lang="' + x + '"' + (x === k ? ' aria-current="true"' : "") + ">" + SHORT[x] + "</a>";
+    }).join("");
+
+    var chips = ["route", "eat", "taste", "ethno", "info", "feedback"].map(function (id) {
+      return '<a href="#' + k + "/" + id + '">' + esc(T.nav[id]) + "</a>";
+    }).join("");
+
+    var route = T.stops.map(function (s, i) {
+      var next = T.stops[i + 1];
+      var cls = [];
+      if (s.status === "building") cls.push("planned");
+      if (s.status === "check") cls.push("tbc");
+      if (next && next.status === "building") cls.push("next-planned");
+      return '<li class="' + cls.join(" ") + '"><span class="dot" aria-hidden="true"></span>' +
+        "<h3>" + esc(s.name) + ' <span class="pill ' + s.status + '">' + esc(L.status[s.status]) + "</span></h3>" +
+        '<div class="kind">' + esc(s.kind) + "</div>" +
+        "<p>" + esc(s.desc) + "</p>" + stopButtons(s, L) + "</li>";
+    }).join("");
+
+    var eat = T.stops.filter(function (s) { return s.eat; }).map(function (s) {
+      return '<article class="place"><h3>' + esc(s.name) + ' <span class="pill ' + s.status + '">' + esc(L.status[s.status]) + "</span></h3>" +
+        "<p style=\"margin:0\">" + esc(s.desc) + "</p>" +
+        '<dl class="facts"><dt>' + esc(L.hours) + "</dt><dd>" + esc(s.hours || T.tbc) + "</dd>" +
+        "<dt>" + esc(L.menu) + "</dt><dd>" + esc(s.menu || T.tbc) + "</dd></dl>" +
+        stopButtons(s, L) + "</article>";
+    }).join("");
+
+    var dishes = T.dishes.map(function (d) {
+      return "<li><b>" + esc(d.name) + "</b><span>" + esc(d.text) + "</span></li>";
+    }).join("");
+
+    var info = T.info.map(function (x) {
+      return "<div><b>" + esc(x.title) + "</b>" + esc(x.text) + "</div>";
+    }).join("");
+
+    var fb = window.FEEDBACK_URL
+      ? '<a class="btn" href="' + esc(window.FEEDBACK_URL) + '" target="_blank" rel="noopener">' + esc(T.feedbackButton) + "</a>"
+      : '<p class="note">' + esc(T.feedbackSoon) + "</p>";
+
+    app.innerHTML =
+      '<header class="topbar"><div class="wrap">' +
+        '<a class="brand" href="#" title="' + esc(L.home) + '">' + esc(T.place) + "</a>" +
+        '<nav class="switch" aria-label="' + esc(L.chooseLang) + '">' + sw + "</nav>" +
+      "</div></header>" +
+      '<main class="wrap">' +
+        '<div class="hero"><h1>' + esc(T.welcomeTitle) + '</h1><p class="lead">' + esc(T.welcomeText) + "</p>" +
+          '<p class="note">' + esc(T.note) + "</p></div>" +
+        '<nav class="chips" aria-label="Sections">' + chips + "</nav>" +
+        '<section id="' + k + '/route"><h2>' + esc(T.routeTitle) + '</h2><p class="sub">' + esc(T.routeText) + '</p><ol class="route">' + route + "</ol></section>" +
+        '<section id="' + k + '/eat"><h2>' + esc(T.eatTitle) + "</h2>" + eat + '<p class="more">' + esc(T.eatMore) + "</p></section>" +
+        '<section id="' + k + '/taste"><h2>' + esc(T.tasteTitle) + '</h2><ul class="dishes">' + dishes + '</ul><p class="aside">' + esc(T.dishesNote) + "</p></section>" +
+        '<section id="' + k + '/ethno"><h2>' + esc(T.ethnoTitle) + ' <span class="pill building">' + esc(L.status.building) + "</span></h2><p>" + esc(T.ethnoText) + "</p></section>" +
+        '<section id="' + k + '/info"><h2>' + esc(T.infoTitle) + '</h2><div class="info">' + info + "</div></section>" +
+        '<section id="' + k + '/feedback"><h2>' + esc(T.feedbackTitle) + "</h2><p>" + esc(T.feedbackText) + "</p>" + fb + "</section>" +
+        '<footer class="page-foot">' + esc(T.footer) + ' <a href="#">' + esc(L.home) + "</a></footer>" +
+      "</main>" +
+      '<div class="ornament" aria-hidden="true"></div>';
+  }
+
+  var current = null;
+  function route() {
+    var h = decodeURIComponent(location.hash.replace(/^#/, ""));
+    var lang = h.split("/")[0];
+    if (!C[lang]) { current = null; landing(); return; }
+    if (current !== lang) { current = lang; page(lang); }
+    var target = h.indexOf("/") > -1 ? document.getElementById(h) : null;
+    if (target) target.scrollIntoView();
+    else window.scrollTo(0, 0);
+  }
+  window.addEventListener("hashchange", route);
+  route();
+})();
+</script>
+</body>
+</html>
