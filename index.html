@@ -47,7 +47,7 @@
   p { text-wrap: pretty; }
   a { color: var(--brand); text-underline-offset: 3px; }
   :focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; border-radius: 8px; }
-  .wrap { max-width: 34rem; margin-inline: auto; padding-inline: 20px; }
+  .wrap { width: 100%; max-width: 34rem; margin-inline: auto; padding-inline: 20px; }
   svg.i { width: 24px; height: 24px; flex: none; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
 
   /* Полоса орнамента «қошқар мүйіз» — единственный декор на сайте */
@@ -232,7 +232,7 @@
         '<main class="gate-body wrap"><nav class="langs" aria-label="Тіл / Язык / Language">' +
           ORDER.map(function (k) {
             return '<a class="lang" lang="' + k + '" href="#' + k + '"><span>' + esc(C[k].langName) +
-              "</span><small>" + esc(C[k].place) + "</small>" + icon("chev") + "</a>";
+              "</span>" + icon("chev") + "</a>";
           }).join("") +
         "</nav></main>" +
         '<footer class="gate-foot wrap">' + esc(C.kk.footer) + "</footer>" +
