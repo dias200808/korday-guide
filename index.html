@@ -82,10 +82,10 @@
 
   /* ---------- Страница языка ---------- */
   .bar { position: sticky; top: 0; z-index: var(--z-sticky); background: var(--brand); color: #fff; }
-  .bar .wrap { display: flex; align-items: center; justify-content: space-between; height: 52px; }
-  .bar a.home { color: #fff; text-decoration: none; font-weight: 750; font-size: var(--t-m); }
+  .bar .wrap { display: flex; align-items: center; justify-content: space-between; height: 58px; }
+  .bar a.home { display: inline-flex; align-items: center; min-height: 44px; padding-right: 12px; color: #fff; text-decoration: none; font-weight: 750; font-size: var(--t-m); }
   .seg { display: flex; background: var(--brand-d); border-radius: 10px; padding: 3px; }
-  .seg a { min-width: 46px; padding: 7px 8px; text-align: center; border-radius: 8px; color: #fff; text-decoration: none; font-size: var(--t-s); font-weight: 600; }
+  .seg a { min-width: 48px; padding: 11px 8px; text-align: center; border-radius: 8px; color: #fff; text-decoration: none; font-size: var(--t-s); font-weight: 600; }
   .seg a[aria-current="true"] { background: #fff; color: var(--brand-d); }
 
   .intro { padding-top: 26px; padding-bottom: 6px; }
@@ -112,7 +112,7 @@
 
   .status-note { margin: 14px 0 0; font-size: var(--t-s); color: var(--ink-2); }
 
-  section { padding-top: 40px; scroll-margin-top: 60px; }
+  section { padding-top: 40px; scroll-margin-top: 66px; }
   h2 { margin: 0 0 6px; font-size: var(--t-l); font-weight: 750; line-height: 1.25; }
   .sub { margin: 0 0 18px; color: var(--ink-2); font-size: var(--t-s); }
 
@@ -181,7 +181,7 @@
 
   .foot { margin-top: 48px; background: var(--brand); color: oklch(0.92 0.03 220); font-size: var(--t-s); }
   .foot .wrap { padding-top: 22px; padding-bottom: max(28px, env(safe-area-inset-bottom)); }
-  .foot a { color: #fff; }
+  .foot a { display: inline-flex; align-items: center; min-height: 44px; color: #fff; }
   .foot .horns { background-color: var(--bg); }
 
   @media (prefers-reduced-motion: reduce) {
