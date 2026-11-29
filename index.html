@@ -96,8 +96,8 @@
   .quick { margin: 22px 0 0; padding: 0; list-style: none; background: var(--surface); border: 1px solid var(--rule); border-radius: 16px; overflow: hidden; }
   .quick li + li { border-top: 1px solid var(--rule); }
   .quick a { display: flex; align-items: center; gap: 14px; min-height: 60px; padding: 0 16px; color: var(--ink); text-decoration: none; font-weight: 600; }
-  .quick a span { flex: 1; }
-  .quick .ic { display: grid; place-items: center; width: 40px; height: 40px; border-radius: 10px; background: var(--sunk); color: var(--brand); }
+  .quick a > span:not(.ic) { flex: 1; }
+  .quick .ic { flex: none; display: grid; place-items: center; width: 40px; height: 40px; border-radius: 10px; background: var(--sunk); color: var(--brand); }
   .quick .chev { color: var(--ink-2); width: 20px; height: 20px; }
   .quick a:active { background: var(--sunk); }
 
@@ -174,7 +174,7 @@
   .info li:last-child { border-bottom: 1px solid var(--rule); }
   .glyph { display: grid; place-items: center; width: 48px; height: 48px; border-radius: 12px; background: var(--brand); color: #fff; font-weight: 800; font-size: var(--t-m); }
   .info b { display: block; font-weight: 700; }
-  .info span { color: var(--ink-2); }
+  .info div span { color: var(--ink-2); }
 
   .soon { margin: 0; padding: 14px 16px; border-radius: 14px; border: 1.5px dashed var(--rule); color: var(--ink-2); }
 
