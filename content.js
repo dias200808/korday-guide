@@ -21,6 +21,10 @@ window.FEEDBACK_URL = ""; // ← сюда вставить ссылку на Goo
 window.CONTENT = {
   kk: {
     langName: "Қазақша",
+    subtitle: "Қазақстандағы алғашқы аялдама",
+    quick: { eat: "Қайда тамақтануға болады", route: "Маршрут пен карта", info: "Ақша, уақыт, көмек" },
+    timeTitle: "Сағатты 1 сағат кейін жылжытыңыз",
+    timeKz: "Қазақстан", timeKg: "Қырғызстан",
     place: "Қордай",
     welcomeTitle: "Қордайға қош келдіңіз!",
     welcomeText:
@@ -101,6 +105,10 @@ window.CONTENT = {
 
   ru: {
     langName: "Русский",
+    subtitle: "Первая остановка в Казахстане",
+    quick: { eat: "Где поесть", route: "Маршрут и карта", info: "Деньги, время, помощь" },
+    timeTitle: "Переведите часы на 1 час назад",
+    timeKz: "Казахстан", timeKg: "Кыргызстан",
     place: "Кордай",
     welcomeTitle: "Добро пожаловать в Кордай!",
     welcomeText:
@@ -181,6 +189,11 @@ window.CONTENT = {
 
   en: {
     langName: "English",
+    subtitle: "Your first stop in Kazakhstan",
+    quick: { eat: "Where to eat", route: "Route and map", info: "Money, time, help" },
+    timeTitle: "Set your clock 1 hour back",
+    timeKz: "Kazakhstan", timeKg: "Kyrgyzstan",
+    showStaff: "Show to staff",
     place: "Korday",
     welcomeTitle: "Welcome to Korday!",
     welcomeText:
@@ -241,10 +254,10 @@ window.CONTENT = {
       },
     ],
     dishes: [
-      { name: "Bauyrsak", text: "Small pieces of fried dough, often served with tea." },
-      { name: "Beshbarmak (et)", text: "Boiled meat on thin flat noodles with onion. The main dish for guests." },
-      { name: "Kuyrdak", text: "Fried meat and liver with onion, sometimes with potatoes." },
-      { name: "Kymyz", text: "A drink made from fermented mare’s milk. A little sour and a little fizzy." },
+      { name: "Bauyrsak", cyr: "Бауырсақ", say: "bah-oor-SAHK", text: "Small pieces of fried dough, often served with tea." },
+      { name: "Beshbarmak (et)", cyr: "Бешбармақ", say: "besh-bar-MAHK", text: "Boiled meat on thin flat noodles with onion. The main dish for guests." },
+      { name: "Kuyrdak", cyr: "Қуырдақ", say: "kuh-yr-DAHK", text: "Fried meat and liver with onion, sometimes with potatoes." },
+      { name: "Kymyz", cyr: "Қымыз", say: "kuh-MUHZ", text: "A drink made from fermented mare’s milk. A little sour and a little fizzy." },
     ],
     dishesNote:
       "There are Dungan villages in the Korday district (Masanchi, Sortobe). They are known for Dungan food, for example ashlyanfu, a cold noodle dish.",
