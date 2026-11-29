@@ -351,8 +351,10 @@
     if (!C[lang]) { current = null; clearInterval(clockTimer); gate(); return; }
     if (current !== lang) { current = lang; page(lang); }
     var target = h.indexOf("/") > -1 ? document.getElementById(h) : null;
-    if (target) target.scrollIntoView();
-    else window.scrollTo(0, 0);
+    requestAnimationFrame(function () {
+      if (target) target.scrollIntoView();
+      else window.scrollTo(0, 0);
+    });
   }
   window.addEventListener("hashchange", route);
   route();
