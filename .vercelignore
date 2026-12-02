@@ -1,3 +1,7 @@
 /*
-!index.html
-!content.js
+!/index.html
+!/content.js
+!/sw.js
+!/manifest.webmanifest
+!/icons
+!/icons/**

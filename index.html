@@ -6,6 +6,11 @@
 <title>Қордай — туристік гид</title>
 <meta name="description" content="Қордай: үш тілдегі туристік гид. Кордай: туристический гид на трёх языках. Korday: travel guide in three languages.">
 <meta name="theme-color" content="#0B5A70">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-title" content="Korday Guide">
+<meta name="application-name" content="Korday Guide">
+<meta name="mobile-web-app-capable" content="yes">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230B5A70'/%3E%3Cpath d='M16 26V17C16 10 9 8 7.5 12.5 6.5 15.5 10 17 11.5 14.5M16 17C16 10 23 8 24.5 12.5 25.5 15.5 22 17 20.5 14.5' fill='none' stroke='%23F0B323' stroke-width='2.6' stroke-linecap='round'/%3E%3C/svg%3E">
 <style>
   /*
@@ -128,6 +133,8 @@
   .rail::after { content: ""; position: absolute; left: 12px; top: 26px; bottom: 0; width: 3px; background: var(--brand); border-radius: 2px; }
   .stop.to-planned .rail::after { background: repeating-linear-gradient(to bottom, var(--bld) 0 6px, transparent 6px 12px); }
   .stop:last-child .rail::after { display: none; }
+  .stop.last-vis .rail::after { display: none; }
+  .stop[hidden], .empty[hidden] { display: none; }
   .node { position: absolute; left: 3px; top: 3px; width: 21px; height: 21px; border-radius: 50%; background: var(--brand); box-shadow: 0 0 0 4px var(--bg); }
   .stop.tbc .node { background: var(--gold); }
   .stop.planned .node { background: var(--bg); border: 3px dashed var(--bld); }
@@ -179,6 +186,64 @@
 
   .soon { margin: 0; padding: 14px 16px; border-radius: 14px; border: 1.5px dashed var(--rule); color: var(--ink-2); }
 
+  /* Поиск и фильтр по типу */
+  .finder { display: flex; flex-direction: column; gap: 10px; margin-bottom: 14px; }
+  .search {
+    width: 100%; min-height: 48px; padding: 0 14px 0 44px; border-radius: 12px;
+    border: 1.5px solid var(--rule); background: var(--surface) no-repeat 14px center / 20px;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23566b78' stroke-width='2' stroke-linecap='round'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='M20 20l-4-4'/%3E%3C/svg%3E");
+    font: inherit; color: var(--ink);
+  }
+  .search::placeholder { color: var(--ink-2); }
+  .search:focus { outline: none; border-color: var(--brand); }
+  .types { display: flex; flex-wrap: wrap; gap: 8px; }
+  .types button {
+    min-height: 44px; padding: 0 14px; border-radius: 999px; border: 1.5px solid var(--rule);
+    background: var(--surface); color: var(--ink); font: 600 var(--t-s)/1 var(--f); cursor: pointer;
+    display: inline-flex; align-items: center; gap: 6px;
+  }
+  .types button svg.i { width: 18px; height: 18px; }
+  .types button[aria-pressed="true"] { background: var(--ink); border-color: var(--ink); color: #fff; }
+  .empty { margin: 0 0 16px; padding: 14px 16px; border-radius: 14px; background: var(--sunk); color: var(--ink-2); }
+
+  /* Карта */
+  .map { height: 300px; border-radius: 16px; border: 1px solid var(--rule); background: var(--sunk); overflow: hidden; z-index: 0; }
+  .map-note { margin: 8px 0 0; font-size: var(--t-s); color: var(--ink-2); }
+  .pin { display: grid; place-items: center; width: 36px; height: 36px; border-radius: 50%; border: 3px solid #fff; box-shadow: 0 1px 4px oklch(0.25 0.035 235 / 0.4); color: #fff; }
+  .pin svg.i { width: 18px; height: 18px; }
+  .pin.border { background: var(--brand); }
+  .pin.food { background: oklch(0.55 0.13 60); }
+  .pin.ethno { background: var(--bld); }
+  .pin.me { width: 20px; height: 20px; background: oklch(0.6 0.18 255); }
+  .leaflet-popup-content { font: 500 var(--t-s)/1.4 var(--f); color: var(--ink); }
+  .leaflet-popup-content b { display: block; font-size: var(--t-m); margin-bottom: 4px; }
+
+  /* Расстояние и единицы */
+  .near { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin: 14px 0 22px; }
+  .near .btn { border: 0; cursor: pointer; font-family: inherit; }
+  .units { display: flex; background: var(--sunk); border-radius: 10px; padding: 3px; }
+  .units button { min-width: 52px; min-height: 40px; border: 0; border-radius: 8px; background: transparent; color: var(--ink); font: 600 var(--t-s)/1 var(--f); cursor: pointer; }
+  .units button[aria-pressed="true"] { background: var(--surface); box-shadow: 0 1px 2px oklch(0.25 0.035 235 / 0.15); }
+  .geo-msg { flex-basis: 100%; margin: 0; font-size: var(--t-s); color: var(--ink-2); }
+  .dist { display: inline-flex; align-items: center; gap: 4px; font-weight: 600; color: var(--ink); font-variant-numeric: tabular-nums; }
+  .dist:empty { display: none; }
+  p:has(> .dist:empty) { display: none; }
+
+  /* Пересчёт валюты */
+  .conv { margin-top: 16px; padding: 16px; border-radius: 16px; background: var(--surface); border: 1px solid var(--rule); }
+  .conv h3 { margin: 0 0 10px; font-size: var(--t-m); font-weight: 700; }
+  .conv label { display: block; font-size: var(--t-s); color: var(--ink-2); margin-bottom: 6px; }
+  .conv input { width: 100%; min-height: 48px; padding: 0 14px; border-radius: 12px; border: 1.5px solid var(--rule); font: 700 var(--t-l)/1 var(--f); color: var(--ink); font-variant-numeric: tabular-nums; }
+  .conv input:focus { outline: none; border-color: var(--brand); }
+  .conv dl { margin: 12px 0 0; display: grid; grid-template-columns: 1fr 1fr; gap: 10px 16px; }
+  .conv dt { font-size: var(--t-xs); color: var(--ink-2); }
+  .conv dd { margin: 0; font-size: var(--t-m); font-weight: 700; font-variant-numeric: tabular-nums; }
+  .conv .note { margin: 12px 0 0; font-size: var(--t-xs); color: var(--ink-2); }
+
+  /* Нет интернета */
+  .offline { position: sticky; top: 58px; z-index: var(--z-sticky); margin: 0; padding: 10px 20px; background: var(--tbc-bg); color: var(--tbc); font-size: var(--t-s); font-weight: 600; text-align: center; }
+  .offline[hidden] { display: none; }
+
   .foot { margin-top: 48px; background: var(--brand); color: oklch(0.92 0.03 220); font-size: var(--t-s); }
   .foot .wrap { padding-top: 22px; padding-bottom: max(28px, env(safe-area-inset-bottom)); }
   .foot a { display: inline-flex; align-items: center; min-height: 44px; color: #fff; }
@@ -194,7 +259,7 @@
 <div id="app"></div>
 <noscript><div class="wrap"><p>Қордайға қош келдіңіз! Добро пожаловать в Кордай! Welcome to Korday!</p></div></noscript>
 
-<script src="content.js?v=7"></script>
+<script src="content.js?v=8"></script>
 <script>
 (function () {
   var C = window.CONTENT;
@@ -208,7 +273,11 @@
     route: '<circle cx="6" cy="18" r="2.2"/><circle cx="18" cy="6" r="2.2"/><path d="M8.2 18H15a3 3 0 0 0 0-6H9a3 3 0 0 1 0-6h6.8"/>',
     info:  '<circle cx="12" cy="12" r="9"/><path d="M12 11v5.5M12 7.6v.1"/>',
     map:   '<path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.3"/>',
-    chev:  '<path d="M9 5l7 7-7 7"/>'
+    chev:  '<path d="M9 5l7 7-7 7"/>',
+    border:'<path d="M5 21V4M5 4h11l-2.5 4L16 12H5"/>',
+    food:  '<path d="M7 3v7a2 2 0 0 0 2 2v9M11 3v7a2 2 0 0 1-2 2M9 3v6M17 21V3c-2.2 1.3-3.5 4-3.5 7.5V13H17"/>',
+    ethno: '<path d="M3 20h18M5 20v-6l7-5 7 5v6M12 9V5M10 20v-4h4v4"/>',
+    locate:'<circle cx="12" cy="12" r="3.5"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/><circle cx="12" cy="12" r="7.5"/>'
   };
   function icon(n, cls) { return '<svg class="i ' + (cls || "") + '" viewBox="0 0 24 24" aria-hidden="true">' + ICON[n] + "</svg>"; }
 
@@ -263,9 +332,214 @@
   }
   function pill(st, L) { return '<span class="pill ' + st + '">' + esc(L.status[st]) + "</span>"; }
 
+  /* --- Состояние: местоположение, единицы, поиск --- */
+  var state = {
+    pos: null,
+    units: (function () { try { return localStorage.getItem("units") === "mi" ? "mi" : "km"; } catch (e) { return "km"; } })(),
+    q: "",
+    type: "all"
+  };
+  var current = null;
+
+  /* --- Расстояния (по прямой) --- */
+  function hav(a, b) {
+    var R = 6371, r = Math.PI / 180, dLa = (b.lat - a.lat) * r, dLo = (b.lng - a.lng) * r;
+    var h = Math.pow(Math.sin(dLa / 2), 2) + Math.cos(a.lat * r) * Math.cos(b.lat * r) * Math.pow(Math.sin(dLo / 2), 2);
+    return 2 * R * Math.asin(Math.sqrt(h));
+  }
+  function fmtDist(km, k) {
+    var L = C[k].labels, loc = k === "en" ? "en" : "ru";
+    if (state.units === "mi") {
+      var mi = km * 0.621371;
+      return mi.toLocaleString(loc, { maximumFractionDigits: mi < 10 ? 1 : 0 }) + " " + L.mi;
+    }
+    if (km < 1) return Math.round(km * 100) * 10 + " " + L.m;
+    return km.toLocaleString(loc, { maximumFractionDigits: km < 10 ? 1 : 0 }) + " " + L.km;
+  }
+  function borderOf(k) { return C[k].stops.filter(function (x) { return x.type === "border"; })[0]; }
+  function distText(s, k) {
+    var L = C[k].labels;
+    if (s.lat == null) return "";
+    if (state.pos) return "≈ " + fmtDist(hav(state.pos, s), k) + " " + L.fromYou;
+    var b = borderOf(k);
+    if (!b || b === s || b.lat == null) return "";
+    return "≈ " + fmtDist(hav(b, s), k) + " " + L.fromBorder + ", " + L.straight;
+  }
+  function updateDistances(k) {
+    var T = C[k];
+    [].forEach.call(document.querySelectorAll("[data-dist]"), function (el) {
+      var s = T.stops.filter(function (x) { return x.id === el.getAttribute("data-dist"); })[0];
+      el.textContent = s ? distText(s, k) : "";
+    });
+    [].forEach.call(document.querySelectorAll(".units button"), function (b) {
+      b.setAttribute("aria-pressed", b.value === state.units ? "true" : "false");
+    });
+  }
+
+  /* --- Карта (Leaflet + OpenStreetMap), грузится только когда нужна --- */
+  var map = null, markers = {}, meMarker = null, leafletLoading = false, leafletWaiters = [];
+  function loadLeaflet(cb) {
+    if (window.L && window.L.map) return cb(true);
+    leafletWaiters.push(cb);
+    if (leafletLoading) return;
+    leafletLoading = true;
+    function flush(ok) { leafletLoading = false; var w = leafletWaiters; leafletWaiters = []; w.forEach(function (f) { f(ok); }); }
+    var css = document.createElement("link");
+    css.rel = "stylesheet";
+    css.href = "https://unpkg.com/leaflet@1.9.4/dist/leaflet.css";
+    css.integrity = "sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=";
+    css.crossOrigin = "anonymous";
+    document.head.appendChild(css);
+    var js = document.createElement("script");
+    js.src = "https://unpkg.com/leaflet@1.9.4/dist/leaflet.js";
+    js.integrity = "sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=";
+    js.crossOrigin = "anonymous";
+    js.onload = function () { flush(true); };
+    js.onerror = function () { js.parentNode.removeChild(js); flush(false); };
+    document.head.appendChild(js);
+  }
+  function pinIcon(type) {
+    var me = type === "me";
+    return L.divIcon({
+      className: "",
+      html: '<span class="pin ' + type + '">' + (me ? "" : icon(type)) + "</span>",
+      iconSize: me ? [20, 20] : [36, 36],
+      iconAnchor: me ? [10, 10] : [18, 18],
+      popupAnchor: [0, -16]
+    });
+  }
+  function dropMap() { if (map) { map.remove(); map = null; } markers = {}; meMarker = null; }
+  function initMap(k) {
+    var el = document.getElementById("map");
+    if (!el) return;
+    var T = C[k], Lb = T.labels;
+    var pts = T.stops.filter(function (s) { return s.lat != null; });
+    if (!pts.length) { el.hidden = true; return; }
+    loadLeaflet(function (ok) {
+      if (current !== k || !document.body.contains(el)) return;
+      if (!ok) { el.outerHTML = '<p class="empty">' + esc(Lb.mapNoNet) + "</p>"; return; }
+      dropMap();
+      map = L.map(el, { scrollWheelZoom: false });
+      map.attributionControl.setPrefix('<a href="https://leafletjs.com" target="_blank" rel="noopener">Leaflet</a>');
+      L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
+        maxZoom: 19,
+        attribution: '&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>'
+      }).addTo(map);
+      pts.forEach(function (s) {
+        var popup = "<b>" + esc(s.name) + "</b>" + esc(s.kind) +
+          (s.mapUrl ? '<br><a href="' + esc(s.mapUrl) + '" target="_blank" rel="noopener">' + esc(Lb.openMap) + "</a>" : "");
+        markers[s.id] = L.marker([s.lat, s.lng], { icon: pinIcon(s.type), title: s.name, alt: s.name }).bindPopup(popup);
+      });
+      applyFilter(k);
+      placeMe();
+      fit();
+    });
+  }
+  function placeMe() {
+    if (!map || !state.pos) return;
+    if (meMarker) meMarker.setLatLng([state.pos.lat, state.pos.lng]);
+    else meMarker = L.marker([state.pos.lat, state.pos.lng], { icon: pinIcon("me"), interactive: false, keyboard: false }).addTo(map);
+  }
+  function fit() {
+    if (!map) return;
+    var ll = [];
+    Object.keys(markers).forEach(function (id) { if (map.hasLayer(markers[id])) ll.push(markers[id].getLatLng()); });
+    // своё местоположение учитываем, только если человек рядом (до 50 км), иначе карта отъедет слишком далеко
+    if (meMarker && ll.length && hav(state.pos, { lat: ll[0].lat, lng: ll[0].lng }) < 50) ll.push(meMarker.getLatLng());
+    if (ll.length === 1) map.setView(ll[0], 15);
+    else if (ll.length) map.fitBounds(L.latLngBounds(ll), { padding: [40, 40], maxZoom: 16 });
+  }
+
+  /* --- Поиск по названию и типу --- */
+  function matches(s, k) {
+    var Lb = C[k].labels;
+    if (state.type !== "all" && s.type !== state.type) return false;
+    var q = state.q.trim().toLowerCase();
+    if (!q) return true;
+    var hay = [s.name, s.kind, s.address, s.desc, Lb.types[s.type]].join(" ").toLowerCase();
+    return q.split(/\s+/).every(function (w) { return hay.indexOf(w) > -1; });
+  }
+  function applyFilter(k) {
+    var shown = 0;
+    C[k].stops.forEach(function (s) {
+      var ok = matches(s, k), li = document.getElementById("stop-" + s.id);
+      if (li) li.hidden = !ok;
+      if (ok) shown++;
+      if (map && markers[s.id]) { if (ok) markers[s.id].addTo(map); else markers[s.id].remove(); }
+    });
+    var empty = document.getElementById("empty");
+    if (empty) empty.hidden = shown > 0;
+    var items = [].slice.call(document.querySelectorAll(".route .stop"));
+    items.forEach(function (li) { li.classList.remove("last-vis"); });
+    var vis = items.filter(function (li) { return !li.hidden; });
+    if (vis.length) vis[vis.length - 1].classList.add("last-vis");
+    [].forEach.call(document.querySelectorAll(".types button"), function (b) {
+      b.setAttribute("aria-pressed", b.value === state.type ? "true" : "false");
+    });
+  }
+
+  /* --- Где я --- */
+  function locate(k) {
+    var Lb = C[k].labels, msg = document.getElementById("geo-msg");
+    if (!navigator.geolocation) { msg.textContent = Lb.geoError; return; }
+    msg.textContent = Lb.locating;
+    navigator.geolocation.getCurrentPosition(function (p) {
+      state.pos = { lat: p.coords.latitude, lng: p.coords.longitude };
+      if (current !== k) return;
+      msg.textContent = "";
+      updateDistances(k);
+      placeMe();
+      fit();
+    }, function () {
+      if (current === k) msg.textContent = Lb.geoError;
+    }, { enableHighAccuracy: true, timeout: 15000, maximumAge: 60000 });
+  }
+
+  /* --- Пересчёт тенге (курс open.er-api.com, хранится в телефоне на случай офлайна) --- */
+  function getRates(cb) {
+    var cached = null;
+    try { cached = JSON.parse(localStorage.getItem("kzt-rates")); } catch (e) {}
+    if (cached && Date.now() - cached.saved < 6 * 3600000) return cb(cached);
+    if (!navigator.onLine) return cb(cached);
+    fetch("https://open.er-api.com/v6/latest/KZT").then(function (r) { return r.json(); }).then(function (d) {
+      if (d.result !== "success") throw new Error("rates");
+      var v = { saved: Date.now(), t: d.time_last_update_unix * 1000, r: { USD: d.rates.USD, EUR: d.rates.EUR, KGS: d.rates.KGS, RUB: d.rates.RUB } };
+      try { localStorage.setItem("kzt-rates", JSON.stringify(v)); } catch (e) {}
+      cb(v);
+    }).catch(function () { cb(cached); });
+  }
+  function initConv(k) {
+    var box = document.getElementById("conv");
+    if (!box) return;
+    var Lb = C[k].labels, input = box.querySelector("input"), out = box.querySelector("dl"), note = box.querySelector(".note");
+    var loc = k === "en" ? "en-GB" : "ru-RU";
+    var SYM = { USD: "$", EUR: "€", KGS: "сом", RUB: "₽" };
+    getRates(function (v) {
+      if (current !== k || !document.body.contains(box)) return;
+      if (!v) { note.textContent = Lb.convFail; return; }
+      function render() {
+        var a = parseFloat(String(input.value).replace(/\s/g, "").replace(",", ".")) || 0;
+        out.innerHTML = ["USD", "EUR", "KGS", "RUB"].map(function (c) {
+          var x = a * v.r[c];
+          return "<div><dt>" + c + "</dt><dd>" + x.toLocaleString(loc, { maximumFractionDigits: x < 100 ? 2 : 0 }) + " " + SYM[c] + "</dd></div>";
+        }).join("");
+      }
+      input.addEventListener("input", render);
+      render();
+      note.textContent = Lb.convNote.replace("{date}", new Date(v.t).toLocaleDateString(loc));
+    });
+  }
+
+  /* --- Нет интернета --- */
+  function netBanner() { var b = document.getElementById("offline"); if (b) b.hidden = navigator.onLine; }
+  window.addEventListener("online", netBanner);
+  window.addEventListener("offline", netBanner);
+
   /* --- Страница на выбранном языке --- */
   function page(k) {
     var T = C[k], L = T.labels;
+    dropMap();
+    state.q = ""; state.type = "all";
     document.documentElement.lang = k;
     document.title = T.place + " — " + T.subtitle;
     var id = function (s) { return k + "/" + s; };
@@ -278,23 +552,39 @@
       return '<li><a href="#' + id(q[0]) + '"><span class="ic">' + icon(q[1]) + "</span><span>" + esc(T.quick[q[0]]) + "</span>" + icon("chev", "chev") + "</a></li>";
     }).join("");
 
-    var route = T.stops.map(function (s, i) {
+    var types = ["all", "border", "food", "ethno"].map(function (t) {
+      return '<button type="button" value="' + t + '" aria-pressed="' + (t === "all") + '">' + (t === "all" ? "" : icon(t)) + esc(L.types[t]) + "</button>";
+    }).join("");
+
+    var routeHtml = T.stops.map(function (s, i) {
       var next = T.stops[i + 1], cls = ["stop"];
       if (s.status === "building") cls.push("planned");
       if (s.status === "check") cls.push("tbc");
       if (next && next.status === "building") cls.push("to-planned");
-      return '<li class="' + cls.join(" ") + '"><div class="rail"><span class="node"></span></div><div class="stop-body">' +
+      return '<li id="stop-' + s.id + '" class="' + cls.join(" ") + '"><div class="rail"><span class="node"></span></div><div class="stop-body">' +
         "<h3>" + esc(s.name) + "</h3>" +
         '<div class="meta"><span>' + esc(s.kind) + "</span>" + pill(s.status, L) + "</div>" +
         (s.address ? '<p class="addr">' + esc(s.address) + "</p>" : "") +
+        '<p class="addr"><span class="dist" data-dist="' + s.id + '"></span></p>' +
         "<p>" + esc(s.desc) + "</p>" + buttons(s, L) + "</div></li>";
     }).join("");
 
+    var noCoords = T.stops.some(function (s) { return s.lat == null; });
+
     var eat = T.stops.filter(function (s) { return s.eat; }).map(function (s) {
+      var rev = [];
+      if (s.mapUrl) rev.push('<a href="' + esc(s.mapUrl) + '" target="_blank" rel="noopener">Google Maps</a>');
+      if (s.gisUrl) rev.push('<a href="' + esc(s.gisUrl) + '" target="_blank" rel="noopener">2GIS</a>');
       return '<article class="place"><div class="place-head"><h3>' + esc(s.name) + "</h3>" + pill(s.status, L) + "</div>" +
+        '<p><span class="dist" data-dist="' + s.id + '"></span></p>' +
         "<p>" + esc(s.desc) + "</p>" +
-        '<dl class="facts">' + (s.address ? "<dt>" + esc(L.address) + "</dt><dd>" + esc(s.address) + "</dd>" : "") + '<dt>' + esc(L.hours) + "</dt><dd>" + esc(s.hours || T.tbc) + "</dd>" +
-        "<dt>" + esc(L.menu) + "</dt><dd>" + esc(s.menu || T.tbc) + "</dd></dl>" +
+        '<dl class="facts">' +
+          (s.address ? "<dt>" + esc(L.address) + "</dt><dd>" + esc(s.address) + "</dd>" : "") +
+          "<dt>" + esc(L.hours) + "</dt><dd>" + esc(s.hours || T.tbc) + "</dd>" +
+          "<dt>" + esc(L.price) + "</dt><dd>" + esc(s.price || T.tbc) + "</dd>" +
+          "<dt>" + esc(L.menu) + "</dt><dd>" + esc(s.menu || T.tbc) + "</dd>" +
+          (rev.length ? "<dt>" + esc(L.reviews) + "</dt><dd>" + rev.join(", ") + "</dd>" : "") +
+        "</dl>" +
         buttons(s, L) + "</article>";
     }).join("");
 
@@ -319,6 +609,7 @@
         '<a class="home" href="#" title="' + esc(L.home) + '">' + esc(T.place) + "</a>" +
         '<nav class="seg" aria-label="' + esc(L.chooseLang) + '">' + seg + "</nav>" +
       "</div></header>" +
+      '<p class="offline" id="offline" role="status" hidden>' + esc(L.offline) + "</p>" +
       '<main class="wrap">' +
         '<div class="intro">' +
           "<h1>" + esc(T.welcomeTitle) + "</h1>" +
@@ -330,25 +621,62 @@
           "</dl></div>" +
           '<p class="status-note">' + esc(T.note) + "</p>" +
         "</div>" +
-        '<section id="' + id("route") + '"><h2>' + esc(T.routeTitle) + '</h2><p class="sub">' + esc(T.routeText) + '</p><ol class="route">' + route + "</ol></section>" +
+        '<section id="' + id("route") + '"><h2>' + esc(T.routeTitle) + '</h2><p class="sub">' + esc(T.routeText) + "</p>" +
+          '<div class="finder" role="search">' +
+            '<input class="search" id="q" type="search" enterkeyhint="search" autocomplete="off" placeholder="' + esc(L.search) + '" aria-label="' + esc(L.search) + '">' +
+            '<div class="types">' + types + "</div>" +
+          "</div>" +
+          '<div class="map" id="map" role="region" aria-label="' + esc(T.routeTitle) + '"></div>' +
+          (noCoords ? '<p class="map-note">' + esc(L.notOnMap) + "</p>" : "") +
+          '<div class="near">' +
+            '<button type="button" class="btn" id="locate">' + icon("locate") + esc(L.locate) + "</button>" +
+            '<div class="units" role="group"><button type="button" value="km">' + esc(L.km) + '</button><button type="button" value="mi">' + esc(L.mi) + "</button></div>" +
+            '<p class="geo-msg" id="geo-msg" role="status"></p>' +
+          "</div>" +
+          '<p class="empty" id="empty" hidden>' + esc(L.noResults) + "</p>" +
+          '<ol class="route">' + routeHtml + "</ol>" +
+        "</section>" +
         '<section id="' + id("eat") + '"><h2>' + esc(T.eatTitle) + "</h2>" + eat + '<p class="more">' + esc(T.eatMore) + "</p></section>" +
         '<section id="' + id("taste") + '"><h2>' + esc(T.tasteTitle) + '</h2><ul class="dishes">' + dishes + '</ul><p class="fact">' + esc(T.dishesNote) + "</p></section>" +
         '<section id="' + id("ethno") + '"><h2>' + esc(T.ethnoTitle) + '</h2><p class="sub">' + pill("building", L) + "</p><p>" + esc(T.ethnoText) + "</p></section>" +
-        '<section id="' + id("info") + '"><h2>' + esc(T.infoTitle) + '</h2><ul class="info">' + info + "</ul></section>" +
+        '<section id="' + id("info") + '"><h2>' + esc(T.infoTitle) + '</h2><ul class="info">' + info + "</ul>" +
+          '<div class="conv" id="conv"><h3>' + esc(L.convTitle) + "</h3>" +
+            '<label for="kzt">' + esc(L.convAmount) + "</label>" +
+            '<input id="kzt" type="text" inputmode="decimal" value="5000" autocomplete="off">' +
+            '<dl aria-live="polite"></dl><p class="note"></p>' +
+          "</div>" +
+        "</section>" +
         '<section id="' + id("feedback") + '"><h2>' + esc(T.feedbackTitle) + '</h2><p class="sub">' + esc(T.feedbackText) + "</p>" + fb + "</section>" +
       "</main>" +
-      '<footer class="foot"><div class="horns" aria-hidden="true"></div><div class="wrap">' + esc(T.footer) + '<br><a href="#">' + esc(L.home) + "</a></div></footer>";
+      '<footer class="foot"><div class="horns" aria-hidden="true"></div><div class="wrap">' + esc(T.footer) + " " + esc(L.noAds) + '<br><a href="#">' + esc(L.home) + "</a></div></footer>";
 
+    document.getElementById("q").addEventListener("input", function (e) { state.q = e.target.value; applyFilter(k); fit(); });
+    [].forEach.call(document.querySelectorAll(".types button"), function (b) {
+      b.addEventListener("click", function () { state.type = b.value; applyFilter(k); fit(); });
+    });
+    document.getElementById("locate").addEventListener("click", function () { locate(k); });
+    [].forEach.call(document.querySelectorAll(".units button"), function (b) {
+      b.addEventListener("click", function () {
+        state.units = b.value;
+        try { localStorage.setItem("units", b.value); } catch (e) {}
+        updateDistances(k);
+      });
+    });
+
+    applyFilter(k);
+    updateDistances(k);
+    netBanner();
+    initMap(k);
+    initConv(k);
     tick();
     clearInterval(clockTimer);
     clockTimer = setInterval(tick, 15000);
   }
 
-  var current = null;
   function route() {
     var h = decodeURIComponent(location.hash.replace(/^#/, ""));
     var lang = h.split("/")[0];
-    if (!C[lang]) { current = null; clearInterval(clockTimer); gate(); return; }
+    if (!C[lang]) { current = null; dropMap(); clearInterval(clockTimer); gate(); return; }
     if (current !== lang) { current = lang; page(lang); }
     var target = h.indexOf("/") > -1 ? document.getElementById(h) : null;
     requestAnimationFrame(function () {
@@ -358,6 +686,11 @@
   }
   window.addEventListener("hashchange", route);
   route();
+
+  /* Офлайн-режим: сохраняем гид в телефоне после первого открытия */
+  if ("serviceWorker" in navigator && location.protocol === "https:") {
+    navigator.serviceWorker.register("sw.js").catch(function () {});
+  }
 })();
 </script>
 </body>

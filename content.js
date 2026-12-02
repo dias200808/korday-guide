@@ -13,6 +13,10 @@
   mapUrl  — ссылка на точку в Google Maps. После выезда замените на точную ссылку
             (в Google Maps: «Поделиться» → «Копировать ссылку»).
   gisUrl  — ссылка на 2GIS (по желанию).
+  lat/lng — координаты точки для карты на сайте (в Google Maps: долгое нажатие на место → цифры сверху).
+            Без координат точка не показывается на карте, но остаётся в списке.
+  type    — "border" (граница), "food" (еда), "ethno" (этноотдых): от него зависит иконка и фильтр.
+  price   — средний чек в тенге, например "2000–3500 ₸". Пока не проверено — «Уточняется».
   Пустая строка "" — кнопка не показывается.
 */
 
@@ -43,6 +47,26 @@ window.CONTENT = {
     feedbackButton: "Пікір қалдыру",
     feedbackSoon: "Пікір формасы жақында қосылады.",
     labels: {
+      price: "Орташа чек",
+      reviews: "Пікірлер",
+      types: { all: "Барлығы", border: "Шекара", food: "Тамақ", ethno: "Этно" },
+      search: "Атауы немесе түрі бойынша іздеу",
+      noResults: "Ештеңе табылмады. Басқа сөзбен іздеп көріңіз.",
+      locate: "Қашықтықты көрсету",
+      locating: "Орныңыз анықталуда…",
+      geoError: "Орныңызды анықтау мүмкін болмады. Телефон баптауларында геолокацияға рұқсат беріңіз.",
+      fromYou: "сізден",
+      fromBorder: "шекарадан",
+      straight: "түзу сызықпен",
+      km: "км", mi: "миля", m: "м",
+      notOnMap: "Этноауылдың орны әлі нақтыланбаған, сондықтан ол картада жоқ.",
+      mapNoNet: "Картаны жүктеу үшін интернет керек. Төмендегі тізім интернетсіз де жұмыс істейді.",
+      offline: "Интернет жоқ. Гидтің сақталған нұсқасы көрсетілген.",
+      noAds: "Гидте жарнама жоқ.",
+      convTitle: "Теңгені есептеу",
+      convAmount: "Сома, ₸",
+      convNote: "Бағам {date} күнгі, шамамен.",
+      convFail: "Бағам жүктелмеді. Интернетке қосылып, қайталап көріңіз.",
       address: "Мекенжайы",
       hours: "Жұмыс уақыты",
       menu: "Мәзір тілдері",
@@ -56,6 +80,8 @@ window.CONTENT = {
     stops: [
       {
         id: "border",
+        type: "border",
+        lat: 43.0258348, lng: 74.7066177,
         name: "«Қордай» өткізу пункті",
         kind: "Маршрут басы",
         status: "open",
@@ -65,6 +91,8 @@ window.CONTENT = {
       },
       {
         id: "akniet",
+        type: "food",
+        lat: 43.0488708, lng: 74.7071208,
         name: "«Ақ-Ниет» халал кафесі",
         address: "Жібек жолы көшесі, 205, Қордай",
         kind: "Тамақтану",
@@ -72,12 +100,14 @@ window.CONTENT = {
         desc: "Жергілікті тағамдары бар халал кафе. Мәзірі мен жұмыс уақыты нақтылануда.",
         hours: "Нақтылануда",
         menu: "Нақтылануда",
+        price: "Нақтылануда",
         eat: true,
         mapUrl: "https://maps.app.goo.gl/EdRibBX8tu7J5fCf8",
         gisUrl: "https://2gis.kz/kz_jambyl_oblast_rwop/geo/70000001117109737",
       },
       {
         id: "aul",
+        type: "ethno",
         name: "Этноауыл",
         kind: "Этнодемалыс",
         status: "building",
@@ -129,6 +159,26 @@ window.CONTENT = {
     feedbackButton: "Оставить отзыв",
     feedbackSoon: "Форма отзыва скоро появится.",
     labels: {
+      price: "Средний чек",
+      reviews: "Отзывы",
+      types: { all: "Все", border: "Граница", food: "Еда", ethno: "Этно" },
+      search: "Поиск по названию или типу",
+      noResults: "Ничего не найдено. Попробуйте другое слово.",
+      locate: "Показать расстояние от меня",
+      locating: "Определяем ваше местоположение…",
+      geoError: "Не удалось определить местоположение. Разрешите геолокацию в настройках телефона.",
+      fromYou: "от вас",
+      fromBorder: "от границы",
+      straight: "по прямой",
+      km: "км", mi: "мили", m: "м",
+      notOnMap: "Место этноаула ещё уточняется, поэтому его нет на карте.",
+      mapNoNet: "Для карты нужен интернет. Список ниже работает и без него.",
+      offline: "Нет интернета. Показана сохранённая версия гида.",
+      noAds: "В гиде нет рекламы.",
+      convTitle: "Пересчёт тенге",
+      convAmount: "Сумма, ₸",
+      convNote: "Курс на {date}, примерно.",
+      convFail: "Курс не загрузился. Подключитесь к интернету и попробуйте снова.",
       address: "Адрес",
       hours: "Часы работы",
       menu: "Языки меню",
@@ -142,6 +192,8 @@ window.CONTENT = {
     stops: [
       {
         id: "border",
+        type: "border",
+        lat: 43.0258348, lng: 74.7066177,
         name: "Пункт пропуска «Кордай»",
         kind: "Начало маршрута",
         status: "open",
@@ -151,6 +203,8 @@ window.CONTENT = {
       },
       {
         id: "akniet",
+        type: "food",
+        lat: 43.0488708, lng: 74.7071208,
         name: "Халал-кафе «Ак-Ниет»",
         address: "ул. Жибек Жолы, 205, Кордай",
         kind: "Питание",
@@ -158,12 +212,14 @@ window.CONTENT = {
         desc: "Халал-кафе с местной кухней. Меню и часы работы уточняются.",
         hours: "Уточняется",
         menu: "Уточняется",
+        price: "Уточняется",
         eat: true,
         mapUrl: "https://maps.app.goo.gl/EdRibBX8tu7J5fCf8",
         gisUrl: "https://2gis.kz/kz_jambyl_oblast_rwop/geo/70000001117109737",
       },
       {
         id: "aul",
+        type: "ethno",
         name: "Этноаул",
         kind: "Этноотдых",
         status: "building",
@@ -216,6 +272,26 @@ window.CONTENT = {
     feedbackButton: "Leave feedback",
     feedbackSoon: "The feedback form is coming soon.",
     labels: {
+      price: "Average bill",
+      reviews: "Reviews",
+      types: { all: "All", border: "Border", food: "Food", ethno: "Ethno" },
+      search: "Search by name or type",
+      noResults: "Nothing found. Try another word.",
+      locate: "Show distance from me",
+      locating: "Finding your location…",
+      geoError: "Could not find your location. Allow location access in your phone settings.",
+      fromYou: "from you",
+      fromBorder: "from the border",
+      straight: "in a straight line",
+      km: "km", mi: "mi", m: "m",
+      notOnMap: "The ethno village location is not confirmed yet, so it is not on the map.",
+      mapNoNet: "The map needs internet. The list below works offline too.",
+      offline: "No internet. You are seeing the saved version of the guide.",
+      noAds: "This guide has no ads.",
+      convTitle: "Tenge converter",
+      convAmount: "Amount, ₸",
+      convNote: "Rate from {date}, approximate.",
+      convFail: "Could not load the rate. Connect to the internet and try again.",
       address: "Address",
       hours: "Opening hours",
       menu: "Menu languages",
@@ -229,6 +305,8 @@ window.CONTENT = {
     stops: [
       {
         id: "border",
+        type: "border",
+        lat: 43.0258348, lng: 74.7066177,
         name: "Korday border crossing",
         kind: "Start of the route",
         status: "open",
@@ -238,6 +316,8 @@ window.CONTENT = {
       },
       {
         id: "akniet",
+        type: "food",
+        lat: 43.0488708, lng: 74.7071208,
         name: "Aq-Niet Halal Cafe",
         address: "205 Zhibek Zholy St, Korday",
         kind: "Food",
@@ -245,12 +325,14 @@ window.CONTENT = {
         desc: "A halal cafe with local food. Menu and opening hours are being checked.",
         hours: "To be confirmed",
         menu: "To be confirmed",
+        price: "To be confirmed",
         eat: true,
         mapUrl: "https://maps.app.goo.gl/EdRibBX8tu7J5fCf8",
         gisUrl: "https://2gis.kz/kz_jambyl_oblast_rwop/geo/70000001117109737",
       },
       {
         id: "aul",
+        type: "ethno",
         name: "Ethno village (etno-aul)",
         kind: "Ethno experience",
         status: "building",
