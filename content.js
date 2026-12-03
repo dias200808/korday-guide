@@ -145,7 +145,7 @@ window.CONTENT = {
     dishes: [
       { name: "Бауырсақ", photo: "photos/bauyrsak.jpg", text: "Майға қуырылған қамырдың кішкентай бөліктері. Әдетте шаймен бірге беріледі." },
       { name: "Бешбармақ (ет)", photo: "photos/beshbarmak.jpg", text: "Қайнатылған ет жұқа жайылған қамырмен және пиязбен. Қонаққа арналған басты тағам." },
-      { name: "Қуырдақ", text: "Пиязбен, кейде картоппен қуырылған ет пен бауыр." },
+      { name: "Қуырдақ", photo: "photos/kuyrdak.jpg", text: "Пиязбен, кейде картоппен қуырылған ет пен бауыр." },
       { name: "Қымыз", photo: "photos/kymyz.jpg", text: "Бие сүтінен ашытылған сусын. Дәмі қышқылдау, сәл көпіршікті." },
     ],
     dishesNote:
@@ -283,7 +283,7 @@ window.CONTENT = {
     dishes: [
       { name: "Бауырсак", photo: "photos/bauyrsak.jpg", text: "Небольшие кусочки жаренного в масле теста. Обычно подают к чаю." },
       { name: "Бешбармак (ет)", photo: "photos/beshbarmak.jpg", text: "Отварное мясо с тонко раскатанным тестом и луком. Главное блюдо для гостей." },
-      { name: "Куырдак", text: "Жареное мясо и печень с луком, иногда с картофелем." },
+      { name: "Куырдак", photo: "photos/kuyrdak.jpg", text: "Жареное мясо и печень с луком, иногда с картофелем." },
       { name: "Кумыс", photo: "photos/kymyz.jpg", text: "Напиток из сквашенного кобыльего молока. Кисловатый, слегка шипучий." },
     ],
     dishesNote:
@@ -422,7 +422,7 @@ window.CONTENT = {
     dishes: [
       { name: "Bauyrsak", photo: "photos/bauyrsak.jpg", cyr: "Бауырсақ", say: "bah-oor-SAHK", text: "Small pieces of fried dough, often served with tea." },
       { name: "Beshbarmak (et)", photo: "photos/beshbarmak.jpg", cyr: "Бешбармақ", say: "besh-bar-MAHK", text: "Boiled meat on thin flat noodles with onion. The main dish for guests." },
-      { name: "Kuyrdak", cyr: "Қуырдақ", say: "kuh-yr-DAHK", text: "Fried meat and liver with onion, sometimes with potatoes." },
+      { name: "Kuyrdak", photo: "photos/kuyrdak.jpg", cyr: "Қуырдақ", say: "kuh-yr-DAHK", text: "Fried meat and liver with onion, sometimes with potatoes." },
       { name: "Kymyz", photo: "photos/kymyz.jpg", cyr: "Қымыз", say: "kuh-MUHZ", text: "A drink made from fermented mare’s milk. A little sour and a little fizzy." },
     ],
     dishesNote:
