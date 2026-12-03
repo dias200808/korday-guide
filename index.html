@@ -145,6 +145,12 @@
   .stop p.addr { margin: 6px 0 0; font-weight: 600; }
 
   .btns { display: flex; flex-wrap: wrap; gap: 8px; }
+  .gallery { display: flex; gap: 8px; margin: 12px 0 14px; padding-bottom: 4px; overflow-x: auto; scroll-snap-type: x mandatory; -webkit-overflow-scrolling: touch; }
+  .gallery a { flex: none; scroll-snap-align: start; border-radius: 12px; }
+  .gallery img { display: block; height: 168px; width: auto; border-radius: 12px; background: var(--sunk); }
+  .ethno-place { margin-top: 16px; }
+  .ethno-place h3 { margin: 0; font-size: var(--t-l); font-weight: 750; line-height: 1.25; }
+  .ethno-place p { margin: 4px 0 0; }
   .btn {
     display: inline-flex; align-items: center; gap: 8px; min-height: 46px; padding: 0 16px;
     border-radius: 12px; background: var(--brand); color: #fff; font-weight: 650; font-size: var(--t-s); text-decoration: none;
@@ -262,7 +268,7 @@
 <div id="app"></div>
 <noscript><div class="wrap"><p>Қордайға қош келдіңіз! Добро пожаловать в Кордай! Welcome to Korday!</p></div></noscript>
 
-<script src="content.js?v=9"></script>
+<script src="content.js?v=10"></script>
 <script>
 (function () {
   var C = window.CONTENT;
@@ -332,6 +338,13 @@
     if (s.mapUrl) b += '<a class="btn" href="' + esc(s.mapUrl) + '" target="_blank" rel="noopener">' + icon("map") + esc(L.openMap) + "</a>";
     if (s.gisUrl) b += '<a class="btn alt" href="' + esc(s.gisUrl) + '" target="_blank" rel="noopener">' + esc(L.open2gis) + "</a>";
     return b ? '<div class="btns">' + b + "</div>" : "";
+  }
+  function gallery(s) {
+    if (!s.photos || !s.photos.length) return "";
+    return '<div class="gallery">' + s.photos.map(function (p) {
+      return '<a href="' + esc(p.src) + '" target="_blank" rel="noopener"><img src="' + esc(p.src) + '" alt="' + esc(p.alt) + '"' +
+        (p.w ? ' width="' + p.w + '" height="' + p.h + '"' : "") + ' loading="lazy" decoding="async"></a>';
+    }).join("") + "</div>";
   }
   function pill(st, L) { return '<span class="pill ' + st + '">' + esc(L.status[st]) + "</span>"; }
 
@@ -569,7 +582,7 @@
         '<div class="meta"><span>' + esc(s.kind) + "</span>" + pill(s.status, L) + "</div>" +
         (s.address ? '<p class="addr">' + esc(s.address) + "</p>" : "") +
         '<p class="addr"><span class="dist" data-dist="' + s.id + '"></span></p>' +
-        "<p>" + esc(s.desc) + "</p>" + buttons(s, L) + "</div></li>";
+        "<p>" + esc(s.desc) + "</p>" + gallery(s) + buttons(s, L) + "</div></li>";
     }).join("");
 
     var noCoords = T.stops.some(function (s) { return s.lat == null; });
@@ -589,6 +602,13 @@
           (rev.length ? "<dt>" + esc(L.reviews) + "</dt><dd>" + rev.join(", ") + "</dd>" : "") +
         "</dl>" +
         buttons(s, L) + "</article>";
+    }).join("");
+
+    var ethno = T.stops.filter(function (s) { return s.type === "ethno"; }).map(function (s) {
+      return '<div class="ethno-place"><h3>' + esc(s.name) + "</h3>" +
+        (s.address ? '<p class="addr">' + esc(s.address) + "</p>" : "") +
+        '<p class="addr"><span class="dist" data-dist="' + s.id + '"></span></p>' +
+        gallery(s) + buttons(s, L) + "</div>";
     }).join("");
 
     var dishes = T.dishes.map(function (d) {
@@ -643,7 +663,7 @@
         "</section>" +
         '<section id="' + id("eat") + '"><h2>' + esc(T.eatTitle) + "</h2>" + eat + '<p class="more">' + esc(T.eatMore) + "</p></section>" +
         '<section id="' + id("taste") + '"><h2>' + esc(T.tasteTitle) + '</h2><ul class="dishes">' + dishes + '</ul><p class="fact">' + esc(T.dishesNote) + "</p></section>" +
-        '<section id="' + id("ethno") + '"><h2>' + esc(T.ethnoTitle) + '</h2><p class="sub">' + pill("building", L) + "</p><p>" + esc(T.ethnoText) + "</p></section>" +
+        '<section id="' + id("ethno") + '"><h2>' + esc(T.ethnoTitle) + '</h2><p class="sub">' + pill("building", L) + "</p><p>" + esc(T.ethnoText) + "</p>" + ethno + "</section>" +
         '<section id="' + id("info") + '"><h2>' + esc(T.infoTitle) + '</h2><ul class="info">' + info + "</ul>" +
           '<div class="conv" id="conv"><h3>' + esc(L.convTitle) + "</h3>" +
             '<label for="kzt">' + esc(L.convAmount) + "</label>" +
