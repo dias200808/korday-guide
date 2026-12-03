@@ -117,10 +117,10 @@ window.CONTENT = {
       },
     ],
     dishes: [
-      { name: "Бауырсақ", text: "Майға қуырылған қамырдың кішкентай бөліктері. Әдетте шаймен бірге беріледі." },
-      { name: "Бешбармақ (ет)", text: "Қайнатылған ет жұқа жайылған қамырмен және пиязбен. Қонаққа арналған басты тағам." },
+      { name: "Бауырсақ", photo: "photos/bauyrsak.jpg", text: "Майға қуырылған қамырдың кішкентай бөліктері. Әдетте шаймен бірге беріледі." },
+      { name: "Бешбармақ (ет)", photo: "photos/beshbarmak.jpg", text: "Қайнатылған ет жұқа жайылған қамырмен және пиязбен. Қонаққа арналған басты тағам." },
       { name: "Қуырдақ", text: "Пиязбен, кейде картоппен қуырылған ет пен бауыр." },
-      { name: "Қымыз", text: "Бие сүтінен ашытылған сусын. Дәмі қышқылдау, сәл көпіршікті." },
+      { name: "Қымыз", photo: "photos/kymyz.jpg", text: "Бие сүтінен ашытылған сусын. Дәмі қышқылдау, сәл көпіршікті." },
     ],
     dishesNote:
       "Қордай ауданында дүнген ауылдары бар (Масанчи, Сортөбе). Олар дүнген асханасымен танымал, мысалы, ашлянфу — салқын кеспе тағамы.",
@@ -229,10 +229,10 @@ window.CONTENT = {
       },
     ],
     dishes: [
-      { name: "Бауырсак", text: "Небольшие кусочки жаренного в масле теста. Обычно подают к чаю." },
-      { name: "Бешбармак (ет)", text: "Отварное мясо с тонко раскатанным тестом и луком. Главное блюдо для гостей." },
+      { name: "Бауырсак", photo: "photos/bauyrsak.jpg", text: "Небольшие кусочки жаренного в масле теста. Обычно подают к чаю." },
+      { name: "Бешбармак (ет)", photo: "photos/beshbarmak.jpg", text: "Отварное мясо с тонко раскатанным тестом и луком. Главное блюдо для гостей." },
       { name: "Куырдак", text: "Жареное мясо и печень с луком, иногда с картофелем." },
-      { name: "Кумыс", text: "Напиток из сквашенного кобыльего молока. Кисловатый, слегка шипучий." },
+      { name: "Кумыс", photo: "photos/kymyz.jpg", text: "Напиток из сквашенного кобыльего молока. Кисловатый, слегка шипучий." },
     ],
     dishesNote:
       "В Кордайском районе есть дунганские сёла (Масанчи, Сортобе). Они известны дунганской кухней, например ашлянфу — холодным блюдом из лапши.",
@@ -342,10 +342,10 @@ window.CONTENT = {
       },
     ],
     dishes: [
-      { name: "Bauyrsak", cyr: "Бауырсақ", say: "bah-oor-SAHK", text: "Small pieces of fried dough, often served with tea." },
-      { name: "Beshbarmak (et)", cyr: "Бешбармақ", say: "besh-bar-MAHK", text: "Boiled meat on thin flat noodles with onion. The main dish for guests." },
+      { name: "Bauyrsak", photo: "photos/bauyrsak.jpg", cyr: "Бауырсақ", say: "bah-oor-SAHK", text: "Small pieces of fried dough, often served with tea." },
+      { name: "Beshbarmak (et)", photo: "photos/beshbarmak.jpg", cyr: "Бешбармақ", say: "besh-bar-MAHK", text: "Boiled meat on thin flat noodles with onion. The main dish for guests." },
       { name: "Kuyrdak", cyr: "Қуырдақ", say: "kuh-yr-DAHK", text: "Fried meat and liver with onion, sometimes with potatoes." },
-      { name: "Kymyz", cyr: "Қымыз", say: "kuh-MUHZ", text: "A drink made from fermented mare’s milk. A little sour and a little fizzy." },
+      { name: "Kymyz", photo: "photos/kymyz.jpg", cyr: "Қымыз", say: "kuh-MUHZ", text: "A drink made from fermented mare’s milk. A little sour and a little fizzy." },
     ],
     dishesNote:
       "There are Dungan villages in the Korday district (Masanchi, Sortobe). They are known for Dungan food, for example ashlyanfu, a cold noodle dish.",

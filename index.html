@@ -172,6 +172,9 @@
   .dish h3 { margin: 0; display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 10px; font-size: var(--t-l); font-weight: 750; line-height: 1.25; }
   .dish .say { font-size: var(--t-s); font-weight: 500; color: var(--ink-2); font-style: italic; }
   .dish p { margin: 4px 0 0; }
+  .dish.has-photo { display: grid; grid-template-columns: 112px 1fr; gap: 14px; align-items: start; }
+  .dish img { display: block; width: 112px; height: 112px; border-radius: 14px; object-fit: cover; background: var(--sunk); }
+  @media (max-width: 359px) { .dish.has-photo { grid-template-columns: 88px 1fr; } .dish img { width: 88px; height: 88px; } }
   .show { margin-top: 10px; display: inline-flex; align-items: baseline; gap: 8px; padding: 6px 12px; border-radius: 10px; background: var(--sunk); font-size: var(--t-s); color: var(--ink-2); }
   .show b { font-size: var(--t-m); color: var(--ink); }
   .fact { margin: 18px 0 0; padding: 14px 16px; border-radius: 14px; background: var(--sunk); }
@@ -259,7 +262,7 @@
 <div id="app"></div>
 <noscript><div class="wrap"><p>Қордайға қош келдіңіз! Добро пожаловать в Кордай! Welcome to Korday!</p></div></noscript>
 
-<script src="content.js?v=8"></script>
+<script src="content.js?v=9"></script>
 <script>
 (function () {
   var C = window.CONTENT;
@@ -589,10 +592,12 @@
     }).join("");
 
     var dishes = T.dishes.map(function (d) {
-      return '<li class="dish"><h3>' + esc(d.name) + (d.say ? '<span class="say">' + esc(d.say) + "</span>" : "") + "</h3>" +
+      return '<li class="dish' + (d.photo ? " has-photo" : "") + '">' +
+        (d.photo ? '<img src="' + esc(d.photo) + '" alt="' + esc(d.name) + '" width="112" height="112" loading="lazy" decoding="async">' : "") +
+        '<div><h3>' + esc(d.name) + (d.say ? '<span class="say">' + esc(d.say) + "</span>" : "") + "</h3>" +
         "<p>" + esc(d.text) + "</p>" +
         (d.cyr && T.showStaff ? '<div class="show" lang="kk">' + esc(T.showStaff) + " <b>" + esc(d.cyr) + "</b></div>" : "") +
-        "</li>";
+        "</div></li>";
     }).join("");
 
     var GLYPH = ["₸", "+5", "112", "Аа"];
