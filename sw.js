@@ -4,12 +4,12 @@
   Leaflet и плитки карты: сначала сохранённая копия (они не меняются).
   При правке content.js увеличьте VERSION и номер ?v= в index.html.
 */
-var VERSION = "korday-v11";
+var VERSION = "korday-v12";
 var TILES = "korday-tiles";
 var CORE = [
   "./",
   "index.html",
-  "content.js?v=11",
+  "content.js?v=12",
   "manifest.webmanifest",
   "icons/icon-192.png",
   "icons/icon-512.png",
